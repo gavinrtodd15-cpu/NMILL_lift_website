@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noah Miller | Hybrid Built Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ────────────────────────────────────────────────── */
+    :root {
+      --black:   #080808;
+      --dark:    #111111;
+      --mid:     #1C1C1C;
+      --border:  #272727;
+      --white:   #FFFFFF;
+      --off:     #F2F2F2;
+      --muted:   rgba(255,255,255,0.52);
+      --gold:    #F5C000;
+      --gold-dk: #D4A500;
+      --gold-lt: #FFD340;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ── Utilities ─────────────────────────────────────────────── */
+    .gold { color: var(--gold); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+
+    /* ── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: border-color .3s;
+    }
+    nav.scrolled { border-bottom-color: rgba(245,192,0,0.18); }
+
+    .nav-logo img { height: 90px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-book {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: .55rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: background .2s, transform .2s !important;
+      color: var(--black) !important;
+    }
+    .nav-book:hover { background: var(--gold-lt) !important; transform: translateY(-1px); }
+
+    /* Nav social icons */
+    .nav-socials {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-left: 1.25rem;
+    }
+    .nav-social-link {
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      color: var(--muted);
+      text-decoration: none;
+      padding: .3rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .nav-social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,192,0,.07);
+    }
+
+    /* Hero social follow strip */
+    .hero-socials {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-socials-label {
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-right: .25rem;
+    }
+    .hero-social-link {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: opacity .2s;
+    }
+    .hero-social-link:hover { opacity: .65; }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 201;
+    }
+    .burger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+      gap: 3rem;
+    }
+
+    /* Ambient glow — keeps left text pop, right side warm */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 75% 45%, rgba(245,192,0,.09) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 5%  85%, rgba(245,192,0,.05) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 40% at 25% 20%, rgba(245,192,0,.04) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Right panel bg — lifts photo off pure black */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 50%;
+      background: linear-gradient(135deg, rgba(28,28,28,.6) 0%, rgba(20,20,20,.85) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      animation: fadeUp 1s .3s ease both;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      padding: 1rem 2.2rem;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid var(--gold);
+      display: inline-block;
+      transition: background .25s, transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      border-color: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245,192,0,.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,.22);
+      display: inline-block;
+      transition: border-color .25s, background .25s, transform .2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,.05);
+      transform: translateY(-2px);
+    }
+
+    .hero-proof {
+      display: flex;
+      gap: 2.5rem;
+      animation: fadeUp 1s .4s ease both;
+    }
+    .proof-item {}
+    .proof-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .proof-label {
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .06em;
+      margin-top: .2rem;
+    }
+
+    .hero-photo {
+      position: relative;
+      animation: fadeUp .9s .15s ease both;
+      display: flex;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      /* Subtle gold glow so photo pops off dark background */
+      filter: drop-shadow(0 0 40px rgba(245,192,0,.15));
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 580px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 2px;
+      display: block;
+      filter: brightness(1.12) contrast(1.08);
+      /* Solid left gold border for clear visual frame */
+      outline: 2px solid rgba(245,192,0,.35);
+      outline-offset: 0;
+    }
+
+    /* Gold corner accents — larger and more prominent */
+    .hero-img-wrap::before, .hero-img-wrap::after {
+      content: '';
+      position: absolute;
+      width: 55px; height: 55px;
+      border-color: var(--gold);
+      border-style: solid;
+      z-index: 2;
+    }
+    .hero-img-wrap::before { top: -12px; left: -12px; border-width: 3px 0 0 3px; }
+    .hero-img-wrap::after  { bottom: -12px; right: -12px; border-width: 0 3px 3px 0; }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 580px;
+      background: var(--mid);
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.3);
+      font-size: .82rem;
+      letter-spacing: .08em;
+      gap: .5rem;
+    }
+    .hero-img-placeholder span { font-size: 2.5rem; opacity: .5; }
+
+    /* Gold label on photo */
+    .photo-tag {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: var(--gold);
+      color: var(--black);
+      padding: .6rem 1.1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    /* ── MARQUEE ───────────────────────────────────────────────── */
+    .marquee-wrap {
+      background: var(--gold);
+      overflow: hidden;
+      padding: .7rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .marquee-sep { opacity: .4; }
+
+    /* ── ABOUT ─────────────────────────────────────────────────── */
+    #about {
+      padding: 7rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--dark);
+    }
+
+    .about-img-wrap {
+      position: relative;
+      filter: drop-shadow(0 0 30px rgba(245,192,0,.12));
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 2px;
+      filter: brightness(1.1) contrast(1.06);
+      outline: 2px solid rgba(245,192,0,.25);
+    }
+    .about-img-placeholder {
+      width: 100%;
+      height: 560px;
+      background: var(--mid);
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.25);
+      font-size: .8rem;
+      gap: .5rem;
+    }
+    .about-img-placeholder span { font-size: 2rem; opacity: .4; }
+
+    .about-accent {
+      position: absolute;
+      top: 20px; right: -20px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 1.5rem 1.25rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      text-align: center;
+      line-height: 1.3;
+      border-radius: 2px;
+      max-width: 110px;
+    }
+
+    .section-kicker {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .9rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .section-kicker::before {
+      content: '';
+      display: block;
+      width: 18px; height: 2px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: .03em;
+      margin-bottom: 1.25rem;
+    }
+    .section-title span { color: var(--gold); }
+
+    .about-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+    .about-body p strong { color: var(--white); font-weight: 600; }
+
+    .cross-line {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .cross-icon {
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+    .cross-text {
+      font-size: .88rem;
+      font-style: italic;
+      color: rgba(255,255,255,.5);
+      font-weight: 300;
+    }
+
+    /* ── BEFORE / AFTER ───────────────────────────────────────── */
+    #transformation {
+      padding: 7rem 5%;
+      background: var(--black);
+      text-align: center;
+    }
+
+    .transform-header {
+      max-width: 620px;
+      margin: 0 auto 4rem;
+    }
+    .transform-header .section-kicker { justify-content: center; }
+    .transform-header .section-kicker::before { display: none; }
+
+    .transform-grid {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr 1fr;
+      gap: 0;
+      max-width: 960px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .transform-col {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .transform-col img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: contrast(1.06) brightness(1.04);
+      transition: transform .5s ease;
+    }
+    .transform-col.before-col img {
+      object-position: center 25%;
+      filter: contrast(1.0) brightness(.88) saturate(.8);
+    }
+    .transform-col.after-col img {
+      object-position: center 35%;
+      filter: contrast(1.08) brightness(1.06);
+    }
+    .transform-col:hover img { transform: scale(1.03); }
+
+    .transform-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.25rem .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .transform-label-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .08em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .transform-col.before-col .transform-label {
+      background: linear-gradient(to top, rgba(8,8,8,.92) 0%, transparent 100%);
+    }
+    .transform-col.before-col .transform-label-text { color: rgba(255,255,255,.7); }
+
+    .transform-col.after-col .transform-label {
+      background: linear-gradient(to top, rgba(8,8,8,.92) 0%, transparent 100%);
+    }
+    .transform-col.after-col .transform-label-text { color: var(--gold); }
+
+    /* The gold divider arrow */
+    .transform-divider {
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .divider-arrow {
+      font-size: 1.1rem;
+      color: var(--black);
+      font-weight: 900;
+      writing-mode: vertical-rl;
+      letter-spacing: .15em;
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* Right side: two stacked afters */
+    .transform-afters {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .transform-afters .transform-col img { height: 260px; }
+
+    .transform-tagline {
+      margin-top: 2.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.25rem);
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+    .transform-tagline span { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .transform-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .transform-divider { height: 40px; writing-mode: horizontal-tb; }
+      .divider-arrow { writing-mode: horizontal-tb; }
+      .transform-afters { flex-direction: row; gap: 4px; }
+      .transform-afters .transform-col img { height: 220px; }
+      .transform-col img { height: 360px; }
+    }
+
+    /* ── PROBLEM ───────────────────────────────────────────────── */
+    #problem {
+      padding: 7rem 5%;
+      background: var(--black);
+      text-align: center;
+    }
+
+    .problem-header { max-width: 680px; margin: 0 auto 4rem; }
+    .problem-header .section-kicker { justify-content: center; }
+    .problem-header .section-kicker::before { display: none; }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+    }
+
+    .problem-card {
+      background: var(--dark);
+      padding: 2.75rem 2rem;
+      text-align: left;
+      transition: background .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card:hover { background: var(--mid); }
+    .problem-card::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .problem-card:hover::after { transform: scaleX(1); }
+
+    .problem-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      color: rgba(245,192,0,.08);
+      line-height: 1;
+      position: absolute;
+      top: .5rem; right: 1rem;
+    }
+    .problem-icon { font-size: 1.75rem; margin-bottom: 1rem; display: block; }
+    .problem-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .problem-text {
+      font-size: .875rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ── WHAT IS HYBRID ────────────────────────────────────────── */
+    #hybrid {
+      padding: 7rem 5%;
+      background: var(--dark);
+    }
+
+    .hybrid-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .hybrid-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .pillar-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .pillar-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .2rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .pillar-text span {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hybrid-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hybrid-card {
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hybrid-card.gold-card {
+      background: linear-gradient(135deg, rgba(245,192,0,.12), rgba(245,192,0,.04));
+      border-color: rgba(245,192,0,.25);
+    }
+    .hybrid-card-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .hybrid-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    .hybrid-card-text {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── PROGRAMS / PRICING ────────────────────────────────────── */
+    #programs {
+      padding: 7rem 5%;
+      background: var(--black);
+    }
+
+    .programs-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 4rem;
+    }
+    .programs-header .section-kicker { justify-content: center; }
+    .programs-header .section-kicker::before { display: none; }
+
+    /* Tabs */
+    .prog-tabs {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .ptab {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: .55rem 1.4rem;
+      border-radius: 4px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .ptab.active, .ptab:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .prog-panels { display: none; }
+    .prog-panels.active { display: block; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .pricing-grid.triple { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+
+    .price-card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .price-card:hover {
+      border-color: rgba(245,192,0,.35);
+      transform: translateY(-4px);
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(245,192,0,.1), var(--dark) 60%);
+    }
+    .featured-tag {
+      position: absolute;
+      top: 0; right: 0;
+      background: var(--gold);
+      color: var(--black);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 0 6px 0 6px;
+    }
+
+    .price-duration {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .price-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+    .price-desc {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: .2rem;
+    }
+    .price-amount sup {
+      font-size: 1.4rem;
+      vertical-align: super;
+      color: var(--gold);
+    }
+    .price-note {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      margin-bottom: 2rem;
+    }
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .83rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.5;
+    }
+    .price-features li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    .price-cta {
+      display: block;
+      text-align: center;
+      padding: .9rem;
+      border-radius: 4px;
+      border: 1.5px solid rgba(245,192,0,.35);
+      color: var(--white);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .25s;
+    }
+    .price-card.featured .price-cta {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+    .price-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    /* One-time note */
+    .onetime-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .onetime-note strong { color: var(--gold); }
+
+    /* ── FREE BLUEPRINT ────────────────────────────────────────── */
+    #blueprint {
+      padding: 6rem 5%;
+      background: var(--gold);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #blueprint::before {
+      content: 'HYBRID';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 20vw, 18rem);
+      color: rgba(0,0,0,.06);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: .08em;
+    }
+
+    .blueprint-content { position: relative; max-width: 600px; margin: 0 auto; }
+
+    .blueprint-eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,.5);
+      margin-bottom: 1rem;
+    }
+    .blueprint-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: .03em;
+    }
+    .blueprint-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(0,0,0,.65);
+      line-height: 1.75;
+      margin-bottom: 2.25rem;
+    }
+
+    .blueprint-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto 1rem;
+    }
+    .blueprint-input {
+      flex: 1;
+      background: rgba(0,0,0,.08);
+      border: 1.5px solid rgba(0,0,0,.2);
+      border-right: none;
+      color: var(--black);
+      padding: 1rem 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      border-radius: 4px 0 0 4px;
+    }
+    .blueprint-input::placeholder { color: rgba(0,0,0,.35); }
+    .blueprint-input:focus { border-color: rgba(0,0,0,.45); }
+    .blueprint-btn {
+      background: var(--black);
+      color: var(--gold);
+      border: 1.5px solid var(--black);
+      padding: 1rem 1.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0 4px 4px 0;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .blueprint-btn:hover { background: #1a1a1a; }
+    .blueprint-fine {
+      font-size: .7rem;
+      color: rgba(0,0,0,.4);
+    }
+
+    /* ── HOW IT WORKS ──────────────────────────────────────────── */
+    #process {
+      padding: 7rem 5%;
+      background: var(--dark);
+      text-align: center;
+    }
+    .process-header { max-width: 580px; margin: 0 auto 4rem; }
+    .process-header .section-kicker { justify-content: center; }
+    .process-header .section-kicker::before { display: none; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    /* Connector line */
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 1rem);
+      right: calc(16.66% + 1rem);
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), rgba(245,192,0,.2), var(--gold));
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .step-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    .step-text {
+      font-size: .855rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ──────────────────────────────────────────── */
+    #testimonials {
+      padding: 7rem 5%;
+      background: var(--black);
+    }
+    .testi-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+    }
+    .testi-header .section-kicker { justify-content: center; }
+    .testi-header .section-kicker::before { display: none; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testi-card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      position: relative;
+      transition: border-color .3s;
+    }
+    .testi-card:hover { border-color: rgba(245,192,0,.25); }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+    .star { color: var(--gold); font-size: .8rem; }
+
+    .testi-text {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.72);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+    .testi-author {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .testi-detail {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+
+    .testi-placeholder {
+      background: var(--dark);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: .5rem;
+      min-height: 180px;
+      color: rgba(255,255,255,.2);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    /* ── BOOK A CALL ───────────────────────────────────────────── */
+    #book {
+      padding: 7rem 5%;
+      background: var(--dark);
+      text-align: center;
+    }
+    .book-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .book-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: .95;
+      letter-spacing: .03em;
+      margin-bottom: 1.25rem;
+    }
+    .book-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Calendly embed */
+    .calendly-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    /* Social icon alignment */
+    .nav-social-link svg,
+    .hero-social-link svg,
+    .social-btn svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Instructions note — hidden from visitors, remove display:none when ready to use */
+    .dev-note {
+      display: none;
+      background: rgba(245,192,0,.08);
+      border: 1px solid rgba(245,192,0,.2);
+      border-radius: 4px;
+      padding: .8rem 1.2rem;
+      font-size: .78rem;
+      color: var(--gold);
+      text-align: left;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 4rem 5% 2.5rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand img { height: 52px; width: auto; margin-bottom: 1rem; }
+    .footer-brand p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 240px;
+      margin-bottom: 1.25rem;
+    }
+    .footer-socials {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .55rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-btn .s-tag {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--gold);
+      background: rgba(245,192,0,.1);
+      padding: .15rem .4rem;
+      border-radius: 2px;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,192,0,.06);
+    }
+    .footer-col h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 1.1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col ul li a {
+      font-size: .875rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .footer-copy {
+      font-size: .75rem;
+      color: rgba(255,255,255,.25);
+    }
+    .footer-faith {
+      font-size: .72rem;
+      color: rgba(245,192,0,.45);
+      letter-spacing: .12em;
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .nav-socials { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 200;
+      }
+      .nav-links.open a { font-size: 1.4rem; }
+      .burger { display: flex; }
+
+      .hero { grid-template-columns: 1fr; padding-top: 8rem; text-align: center; }
+      .hero::after { display: none; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-actions { justify-content: center; }
+      .hero-proof { justify-content: center; }
+      .hero-photo { order: -1; }
+      .hero-img-wrap, .hero-img-placeholder { max-width: 380px; height: 420px; margin: 0 auto; }
+      .photo-tag { left: 0; }
+
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-accent { display: none; }
+      .about-img-wrap img, .about-img-placeholder { height: 380px; }
+
+      #hybrid .hybrid-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+      .pricing-grid { grid-template-columns: 1fr; max-width: 440px; }
+      .pricing-grid.triple { grid-template-columns: 1fr; max-width: 440px; }
+
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+
+      .problem-grid { grid-template-columns: 1fr; }
+
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .blueprint-form { flex-direction: column; }
+      .blueprint-input { border-right: 1.5px solid rgba(0,0,0,.2); border-bottom: none; border-radius: 4px 4px 0 0; }
+      .blueprint-btn { border-radius: 0 0 4px 4px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="../Noah Miller (cross).png" alt="Noah Miller Fitness" />
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#hybrid">The Method</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#blueprint">Free Blueprint</a></li>
+    <li><a href="#book" class="nav-book">Book a Call</a></li>
+  </ul>
+
+  <div class="nav-socials">
+    <a href="https://instagram.com/nmillfitt" target="_blank" rel="noopener" class="nav-social-link" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="https://tiktok.com/@nmfitt8" target="_blank" rel="noopener" class="nav-social-link" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+    </a>
+    <a href="https://youtube.com/@nmillfitt" target="_blank" rel="noopener" class="nav-social-link" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+  </div>
+
+  <button class="burger" id="burger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Hybrid Built Coaching</p>
+
+    <h1 class="hero-title">
+      Aesthetic.<br />
+      Athletic.<br />
+      <span>Rooted.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Stop choosing between looking good and performing well.
+      The Hybrid Built method builds you into the man you were
+      designed to be — in body, in sport, and in faith.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#book" class="btn-gold">Book a Free Call</a>
+      <a href="#blueprint" class="btn-outline">Get the Free Blueprint</a>
+    </div>
+
+    <div class="hero-socials">
+      <span class="hero-socials-label">Follow the journey →</span>
+      <a href="https://instagram.com/nmillfitt" target="_blank" rel="noopener" class="hero-social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @nmillfitt
+      </a>
+      <a href="https://tiktok.com/@nmfitt8" target="_blank" rel="noopener" class="hero-social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+        @nmfitt8
+      </a>
+      <a href="https://youtube.com/@nmillfitt" target="_blank" rel="noopener" class="hero-social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        @nmillfitt
+      </a>
+    </div>
+
+    <div class="hero-proof">
+      <div class="proof-item">
+        <div class="proof-num">100<span style="color:var(--muted);font-size:1.4rem">+</span></div>
+        <div class="proof-label">Athletes Coached</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">3<span style="color:var(--muted);font-size:1.4rem">-in-1</span></div>
+        <div class="proof-label">Method</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">100<span style="color:var(--muted);font-size:1.2rem">%</span></div>
+        <div class="proof-label">Faith-Driven</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="hero-img-wrap">
+      <img src="IMG_6679.jpeg" alt="Noah Miller — Hybrid Built Coach" />
+      <div class="photo-tag">Hybrid Built<br />Coach</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ────────────────────────────────────────────────── -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- Repeated twice for seamless loop -->
+    <span class="marquee-item">Aesthetic</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Athletic</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Faith-Driven</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Hybrid Built</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Precision Nutrition</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Personalized Programming</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Aesthetic</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Athletic</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Faith-Driven</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Hybrid Built</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Precision Nutrition</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Personalized Programming</span><span class="marquee-item marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="IMG_6682 (1).jpeg" alt="Noah Miller training" />
+    <div class="about-accent">
+      Athlete<br />+<br />Coach<br />+<br />Faith
+    </div>
+  </div>
+
+  <div class="about-body reveal d2">
+    <p class="section-kicker">The Coach</p>
+    <h2 class="section-title">From the Skinny Kid<br /><span>to the Standard.</span></h2>
+
+    <p>
+      Growing up, I was always the <strong>skinny kid</strong>. I played quarterback in high school —
+      competed at a high level, gave everything I had — but when the game ended, I felt lost.
+      The identity I'd built around being an athlete suddenly had nowhere to go.
+    </p>
+    <p>
+      I found my way back through the gym. What started as discipline became something
+      deeper — a place where I met <strong>God through hard work</strong>, and started to understand
+      what it really meant to be a man. Not just physically, but in character.
+    </p>
+    <p>
+      Now I coach young men who feel exactly where I was: hungry to level up, unsure how,
+      and searching for something to anchor it all to. <strong>That's why I built Hybrid Built</strong> —
+      to give you the physique, the performance, and the foundation I wish I had.
+    </p>
+
+    <div class="cross-line">
+      <span class="cross-icon">✝</span>
+      <p class="cross-text">
+        "Whatever you do, work at it with all your heart, as working for the Lord."
+        — Colossians 3:23
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRANSFORMATION ─────────────────────────────────────────── -->
+<section id="transformation">
+  <div class="transform-header">
+    <p class="section-kicker reveal">The Proof</p>
+    <h2 class="section-title reveal">This Is What <span>The Work</span> Does.</h2>
+    <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-top:.75rem" class="reveal">
+      Noah's own transformation. Same person. Different standard.
+    </p>
+  </div>
+
+  <div class="transform-grid reveal">
+    <!-- BEFORE -->
+    <div class="transform-col before-col">
+      <img src="before.jpeg" alt="Noah Miller — Before" />
+      <div class="transform-label">
+        <span class="transform-label-text">Before</span>
+      </div>
+    </div>
+
+    <!-- Gold divider -->
+    <div class="transform-divider">
+      <span class="divider-arrow">→</span>
+    </div>
+
+    <!-- AFTER — two stacked -->
+    <div class="transform-afters">
+      <div class="transform-col after-col">
+        <img src="after 2.jpeg" alt="Noah Miller — After" />
+        <div class="transform-label">
+          <span class="transform-label-text">After</span>
+        </div>
+      </div>
+      <div class="transform-col after-col">
+        <img src="after 3.jpeg" alt="Noah Miller — After" />
+      </div>
+    </div>
+  </div>
+
+  <p class="transform-tagline reveal">
+    Same discipline. Same faith. <span>Completely different physique.</span>
+  </p>
+</section>
+
+<!-- ── PROBLEM ────────────────────────────────────────────────── -->
+<section id="problem">
+  <div class="problem-header">
+    <p class="section-kicker reveal">Sound Familiar?</p>
+    <h2 class="section-title reveal">You're Stuck Between <span>Two Worlds.</span></h2>
+    <p style="font-size:1rem;color:var(--muted);line-height:1.8;margin-top:.75rem" class="reveal">
+      You want to be athletic AND aesthetic. Most programs make you pick one.
+    </p>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <span class="problem-num">01</span>
+      <span class="problem-icon">💪</span>
+      <h3 class="problem-title">You Look Soft</h3>
+      <p class="problem-text">
+        You're not out of shape — but you're not where you want to be either.
+        You want to look the part. Aesthetic, built, lean. But you don't want
+        to give up your athletic ability to get there.
+      </p>
+    </div>
+    <div class="problem-card reveal d1">
+      <span class="problem-num">02</span>
+      <span class="problem-icon">🍽️</span>
+      <h3 class="problem-title">Your Nutrition Is Guesswork</h3>
+      <p class="problem-text">
+        You eat "pretty clean" but you're not sure if you're eating enough, too much,
+        or the right things. You've tried tracking macros and it lasted two weeks.
+        There's no real structure — and no real progress.
+      </p>
+    </div>
+    <div class="problem-card reveal d2">
+      <span class="problem-num">03</span>
+      <span class="problem-icon">🧭</span>
+      <h3 class="problem-title">No Clear Direction</h3>
+      <p class="problem-text">
+        You train hard. You show up. But you're following random programs
+        you found online, and you have no idea if you're actually progressing —
+        or just spinning your wheels week after week.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HYBRID ─────────────────────────────────────────────────── -->
+<section id="hybrid">
+  <div class="hybrid-inner">
+    <div class="reveal">
+      <p class="section-kicker">The Method</p>
+      <h2 class="section-title">What Is <span>Hybrid Built?</span></h2>
+      <p style="font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:1rem">
+        Hybrid Built isn't a program. It's a standard. A complete approach to training
+        your body, fueling it properly, and grounding your discipline in something that
+        doesn't fade when motivation runs out.
+      </p>
+
+      <div class="hybrid-pillars">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div class="pillar-text">
+            <strong>Aesthetic</strong>
+            <span>Structured hypertrophy training to build the physique you want — lean, muscular, proportional. The kind that turns heads and holds up.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div class="pillar-text">
+            <strong>Athletic</strong>
+            <span>Functional strength, conditioning, and mobility so your body performs as good as it looks. You were built to move — not just pose.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div class="pillar-text">
+            <strong>Rooted in Faith</strong>
+            <span>Discipline rooted in purpose. Your body is a temple — and building it is an act of stewardship. That conviction outlasts any motivation.</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#book" class="btn-gold">Start the Process</a>
+    </div>
+
+    <div class="hybrid-visual reveal d2">
+      <div class="hybrid-card gold-card">
+        <div class="hybrid-card-label">The Promise</div>
+        <div class="hybrid-card-title">Look Athletic.<br />Train Athletic.</div>
+        <div class="hybrid-card-text">
+          Every program is designed to deliver aesthetic results without sacrificing
+          the performance metrics that define a real athlete. No tradeoffs.
+        </div>
+      </div>
+      <div class="hybrid-card">
+        <div class="hybrid-card-label">Precision Nutrition</div>
+        <div class="hybrid-card-title">Eat With Intention.</div>
+        <div class="hybrid-card-text">
+          No more guessing. Your nutrition plan is built specifically for your goals,
+          your body, and your lifestyle — and it actually makes sense to follow.
+        </div>
+      </div>
+      <div class="hybrid-card">
+        <div class="hybrid-card-label">Personalized</div>
+        <div class="hybrid-card-title">Built For You. Not Everyone.</div>
+        <div class="hybrid-card-text">
+          Generic programs get generic results. Everything I build is dialed in
+          to your starting point, your schedule, and your specific goals.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ────────────────────────────────────────────────── -->
+<section id="programs">
+  <div class="programs-header">
+    <p class="section-kicker reveal">Investment</p>
+    <h2 class="section-title reveal">Choose Your <span>Program</span></h2>
+    <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-top:.75rem" class="reveal">
+      Every option includes fully personalized programming. No cookie-cutter plans.
+    </p>
+  </div>
+
+  <div class="prog-tabs" id="prog-tabs">
+    <button class="ptab active" data-panel="coaching">Full Coaching</button>
+    <button class="ptab" data-panel="nutrition">Nutrition Only</button>
+    <button class="ptab" data-panel="programs">Custom Programs</button>
+  </div>
+
+  <!-- Full Coaching -->
+  <div class="prog-panels active" id="panel-coaching">
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-duration">3 Months</div>
+        <div class="price-name">Hybrid Starter</div>
+        <div class="price-desc">The full system for 90 days. Enough time to build real, visible momentum.</div>
+        <div class="price-amount"><sup>$</sup>997</div>
+        <div class="price-note">One-time payment · ~$11/day</div>
+        <ul class="price-features">
+          <li>Fully personalized training program</li>
+          <li>Custom nutrition plan with macros</li>
+          <li>Weekly check-ins & form reviews</li>
+          <li>Direct messaging access to Noah</li>
+          <li>Progress tracking & adjustments</li>
+          <li>Faith-integrated coaching framework</li>
+        </ul>
+        <a href="#book" class="price-cta">Book a Call</a>
+      </div>
+
+      <div class="price-card featured reveal d1">
+        <div class="featured-tag">Best Value</div>
+        <div class="price-duration">6 Months</div>
+        <div class="price-name">Hybrid Built Full Package</div>
+        <div class="price-desc">Serious transformation takes time. Six months to become a completely different athlete.</div>
+        <div class="price-amount"><sup>$</sup>1,750</div>
+        <div class="price-note">One-time payment · ~$9.70/day</div>
+        <ul class="price-features">
+          <li>Everything in Hybrid Starter</li>
+          <li>Bi-weekly 1-on-1 coaching calls</li>
+          <li>Advanced periodization programming</li>
+          <li>Comprehensive body recomp strategy</li>
+          <li>Priority response time</li>
+          <li>Long-term habit & lifestyle coaching</li>
+        </ul>
+        <a href="#book" class="price-cta">Book a Call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nutrition Only -->
+  <div class="prog-panels" id="panel-nutrition">
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-duration">3 Months</div>
+        <div class="price-name">Nutrition Foundation</div>
+        <div class="price-desc">Stop guessing. Get a precision nutrition plan built for your body and goals.</div>
+        <div class="price-amount"><sup>$</sup>500</div>
+        <div class="price-note">One-time payment</div>
+        <ul class="price-features">
+          <li>Custom macro & calorie targets</li>
+          <li>Meal structure & food timing guidance</li>
+          <li>Monthly check-ins & adjustments</li>
+          <li>Supplement recommendations</li>
+          <li>Direct messaging for questions</li>
+        </ul>
+        <a href="#book" class="price-cta">Book a Call</a>
+      </div>
+
+      <div class="price-card featured reveal d1">
+        <div class="featured-tag">Best Value</div>
+        <div class="price-duration">6 Months</div>
+        <div class="price-name">Nutrition Mastery</div>
+        <div class="price-desc">Build nutrition habits that stick for life — not just for the program duration.</div>
+        <div class="price-amount"><sup>$</sup>875</div>
+        <div class="price-note">One-time payment</div>
+        <ul class="price-features">
+          <li>Everything in Nutrition Foundation</li>
+          <li>Advanced body recomposition nutrition</li>
+          <li>Flexible dieting strategies</li>
+          <li>Bi-monthly in-depth reviews</li>
+          <li>Long-term lifestyle nutrition planning</li>
+        </ul>
+        <a href="#book" class="price-cta">Book a Call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Programs -->
+  <div class="prog-panels" id="panel-programs">
+    <div class="pricing-grid triple">
+      <div class="price-card reveal">
+        <div class="price-duration">One-Time · Self-Led</div>
+        <div class="price-name">Starter Program</div>
+        <div class="price-desc">A fully personalized written training program built for your current level and goals. Follow it on your own.</div>
+        <div class="price-amount"><sup>$</sup>75</div>
+        <div class="price-note">One-time purchase · No coaching included</div>
+        <ul class="price-features">
+          <li>Personalized to your goals & schedule</li>
+          <li>4–12 week structured plan</li>
+          <li>Exercise selection & progressions</li>
+          <li>PDF delivery within 48–72 hrs</li>
+        </ul>
+        <a href="#book" class="price-cta">Get Started</a>
+      </div>
+
+      <div class="price-card featured reveal d1">
+        <div class="featured-tag">Most Complete</div>
+        <div class="price-duration">One-Time · Self-Led</div>
+        <div class="price-name">Full Custom Program</div>
+        <div class="price-desc">The complete Hybrid Built program — training + nutrition in a single, cohesive plan built just for you.</div>
+        <div class="price-amount"><sup>$</sup>150</div>
+        <div class="price-note">One-time purchase · No coaching included</div>
+        <ul class="price-features">
+          <li>Full training program (training + program)</li>
+          <li>Custom macro & nutrition targets included</li>
+          <li>Supplement framework</li>
+          <li>4–16 week structured plan</li>
+          <li>PDF delivery within 48–72 hrs</li>
+        </ul>
+        <a href="#book" class="price-cta">Get Started</a>
+      </div>
+
+      <div class="price-card reveal d2" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-style:dashed">
+        <div style="font-size:2rem;margin-bottom:.75rem">🤔</div>
+        <div class="price-name" style="font-size:1.3rem;margin-bottom:.5rem">Not Sure?</div>
+        <div class="price-desc" style="margin-bottom:1.5rem">
+          Book a free discovery call. We'll figure out exactly which option is right for where you're at.
+        </div>
+        <a href="#book" class="price-cta">Book Free Call</a>
+      </div>
+    </div>
+    <p class="onetime-note">
+      Custom programs are <strong>one-time purchases</strong> with no recurring charges. Coaching is not included — these are self-led programs.
+    </p>
+  </div>
+</section>
+
+<!-- ── FREE BLUEPRINT ──────────────────────────────────────────── -->
+<section id="blueprint">
+  <div class="blueprint-content">
+    <p class="blueprint-eyebrow reveal">Free Resource</p>
+    <h2 class="blueprint-title reveal">Get the Free<br />HYBRID Blueprint</h2>
+    <p class="blueprint-sub reveal">
+      Not ready to commit to coaching yet? Start with the free blueprint.
+      The exact framework I use with every client — training philosophy,
+      nutrition principles, and mindset foundation. Zero cost. Zero fluff.
+    </p>
+    <form class="blueprint-form reveal" onsubmit="handleBlueprint(event)">
+      <input
+        class="blueprint-input"
+        type="email"
+        placeholder="Enter your email"
+        required
+      />
+      <button type="submit" class="blueprint-btn">Send It →</button>
+    </form>
+    <p class="blueprint-fine reveal">No spam. Just the blueprint. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section id="process">
+  <div class="process-header">
+    <p class="section-kicker reveal">The Process</p>
+    <h2 class="section-title reveal">Getting Started Is <span>Simple.</span></h2>
+    <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-top:.75rem" class="reveal">
+      No complicated onboarding. No waiting lists. Three steps to being Hybrid Built.
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-circle">1</div>
+      <h3 class="step-title">Book the Call</h3>
+      <p class="step-text">
+        Schedule a free discovery call using Calendly below. 15–20 minutes.
+        We'll talk about where you're at and whether this is the right fit.
+      </p>
+    </div>
+    <div class="step reveal d1">
+      <div class="step-circle">2</div>
+      <h3 class="step-title">Get Your Plan</h3>
+      <p class="step-text">
+        I build your fully personalized training and nutrition plan from scratch.
+        Built around your schedule, your body, and your goals.
+      </p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-circle">3</div>
+      <h3 class="step-title">Execute & Evolve</h3>
+      <p class="step-text">
+        You train. We check in. The plan evolves as you progress.
+        No plateaus. No guesswork. Just consistent, measurable results.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BOOK A CALL ─────────────────────────────────────────────── -->
+<section id="book">
+  <div class="book-inner">
+    <p class="section-kicker reveal" style="justify-content:center">
+      <span style="width:18px;height:2px;background:var(--gold);display:inline-block"></span>
+      &nbsp; Book a Call
+    </p>
+    <h2 class="book-title reveal">
+      Let's Talk.<br />
+      <span class="gold">No Pressure.</span><br />
+      No Obligation.
+    </h2>
+    <p class="book-sub reveal">
+      The discovery call is free. We'll talk about your goals, your current situation,
+      and whether my coaching is actually the right fit for you.
+      If it's not — I'll tell you that too.
+    </p>
+
+    <!--
+      ══════════════════════════════════════════════════════════════
+      CALENDLY EMBED — Replace the placeholder below with your
+      actual Calendly inline embed code. Instructions:
+      1. Go to calendly.com → Event Types → select your event
+      2. Click Share → Add to Website → Inline Embed
+      3. Copy the embed code and paste it inside .calendly-wrap
+      ══════════════════════════════════════════════════════════════
+    -->
+    <div class="calendly-wrap reveal">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/noah-miller7472/coaching-application?hide_gdpr_banner=1&background_color=0d0d0d&text_color=ffffff&primary_color=f5c000" style="min-width:320px;height:700px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+
+    <div class="dev-note reveal">
+      💡 <strong>Setup note:</strong> Replace the grey box above with your Calendly inline embed snippet.
+      Also connect your Stripe payment links to the "Book a Call" buttons in the Programs section.
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../Noah Miller (cross).png" alt="Noah Miller" />
+      <p>
+        Hybrid Built Coaching. Aesthetic, athletic, and rooted in faith.
+        Built for young men who refuse to choose between performance and physique.
+      </p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/nmillfitt" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          @nmillfitt
+        </a>
+        <a href="https://tiktok.com/@nmfitt8" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+          @nmfitt8
+        </a>
+        <a href="https://youtube.com/@nmillfitt" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          @nmillfitt
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Full Coaching (3 mo)</a></li>
+        <li><a href="#programs">Full Coaching (6 mo)</a></li>
+        <li><a href="#programs">Nutrition Only</a></li>
+        <li><a href="#programs">Custom Programs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About Noah</a></li>
+        <li><a href="#hybrid">The Method</a></li>
+        <li><a href="#blueprint">Free Blueprint</a></li>
+        <li><a href="#book">Book a Call</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Noah Miller Coaching. All rights reserved.</p>
+    <p class="footer-faith">✝ Colossians 3:23</p>
+  </div>
+</footer>
+
+<!-- ── JS ────────────────────────────────────────────────────── -->
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Burger menu
+  const burger = document.getElementById('burger');
+  const links  = document.getElementById('nav-links');
+  let open = false;
+  burger.addEventListener('click', () => {
+    open = !open;
+    links.classList.toggle('open', open);
+    const [s1,s2,s3] = burger.querySelectorAll('span');
+    if (open) {
+      s1.style.transform = 'rotate(45deg) translate(5px,5px)';
+      s2.style.opacity = '0';
+      s3.style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    } else {
+      s1.style.transform = s3.style.transform = '';
+      s2.style.opacity = '1';
+    }
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    open = false;
+    links.classList.remove('open');
+    burger.querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity='1'; });
+  }));
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Pricing tabs
+  document.getElementById('prog-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.ptab');
+    if (!btn) return;
+    document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.prog-panels').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+  });
+
+  // Blueprint form
+  function handleBlueprint(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const orig = btn.textContent;
+    btn.textContent = "You're In! ✓";
+    btn.style.background = '#1a1a1a';
+    e.target.reset();
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 4000);
+  }
+</script>
+
+</body>
+</html>
