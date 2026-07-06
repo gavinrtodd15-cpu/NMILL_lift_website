@@ -819,7 +819,15 @@
       vertical-align: super;
       font-weight: 700;
     }
+    .price-amount .price-per {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
     .price-card.featured .price-amount { color: var(--white); }
+    .price-card.featured .price-amount .price-per { color: rgba(255,255,255,.55); }
     .price-note {
       font-size: .7rem;
       color: var(--text-muted);
@@ -1859,141 +1867,46 @@
     <p class="label center reveal">Investment</p>
     <h2 class="section-title reveal">Choose Your <span class="dim">Program</span></h2>
     <p style="font-size:.95rem;color:var(--text-muted);line-height:1.82;margin-top:.75rem" class="reveal">
-      Every option includes fully personalized programming. No cookie cutter plans. No guesswork.
+      One coaching program, two commitment lengths. Fully personalized training and nutrition, one on one with Noah.
     </p>
-  </div>
-
-  <div class="prog-tabs" id="prog-tabs">
-    <button class="ptab active" data-panel="coaching">Full Coaching</button>
-    <button class="ptab" data-panel="nutrition">Nutrition Only</button>
-    <button class="ptab" data-panel="programs">Custom Programs</button>
   </div>
 
   <!-- Full Coaching -->
-  <div class="prog-panels active" id="panel-coaching">
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <div class="price-duration">3 Months</div>
-        <div class="price-name">90 Day Kickstart</div>
-        <div class="price-desc">Three months of focused coaching. Enough time to lose real weight, build real muscle, and feel the difference.</div>
-        <div class="price-amount"><sup>$</sup>997</div>
-        <div class="price-note">One time payment · approximately $11 per day</div>
-        <ul class="price-features">
-          <li>Fully personalized training program</li>
-          <li>Custom nutrition plan with macros</li>
-          <li>Weekly check ins and form reviews</li>
-          <li>Direct messaging access to Noah</li>
-          <li>Progress tracking and adjustments</li>
-          <li>Values based coaching approach</li>
-        </ul>
-        <a href="#book" class="price-cta">Book a Call</a>
-      </div>
-
-      <div class="price-card featured reveal d1">
-        <div class="featured-tag">Best Value</div>
-        <div class="price-duration">6 Months</div>
-        <div class="price-name">6 Month Transformation</div>
-        <div class="price-desc">The full commitment. Six months to completely change how you look, feel, and move. With support at every step.</div>
-        <div class="price-amount"><sup>$</sup>1,750</div>
-        <div class="price-note">One time payment · approximately $9.70 per day</div>
-        <ul class="price-features">
-          <li>Everything in the 90 Day Kickstart</li>
-          <li>Biweekly one on one coaching calls</li>
-          <li>Advanced periodization programming</li>
-          <li>Comprehensive body recomposition strategy</li>
-          <li>Priority response time</li>
-          <li>Long term habit and lifestyle coaching</li>
-        </ul>
-        <a href="#book" class="price-cta">Book a Call</a>
-      </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-duration">90 Day Commitment</div>
+      <div class="price-name">3 Month Coaching</div>
+      <div class="price-desc">Three months of focused, one on one coaching. Enough time to lose real weight, build real muscle, and feel the difference.</div>
+      <div class="price-amount"><sup>$</sup>500 <span class="price-per">/ month</span></div>
+      <div class="price-note">3 month commitment · $1,500 total</div>
+      <ul class="price-features">
+        <li>Fully personalized training program</li>
+        <li>Custom nutrition plan with macros</li>
+        <li>Weekly check ins and form reviews</li>
+        <li>Direct messaging access to Noah</li>
+        <li>Progress tracking and adjustments</li>
+        <li>Values based coaching approach</li>
+      </ul>
+      <a href="#book" class="price-cta">Book a Call</a>
     </div>
-  </div>
 
-  <!-- Nutrition Only -->
-  <div class="prog-panels" id="panel-nutrition">
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <div class="price-duration">3 Months</div>
-        <div class="price-name">Nutrition Foundation</div>
-        <div class="price-desc">Stop guessing. Get a precision nutrition plan built for your body and your goals.</div>
-        <div class="price-amount"><sup>$</sup>500</div>
-        <div class="price-note">One time payment</div>
-        <ul class="price-features">
-          <li>Custom macro and calorie targets</li>
-          <li>Meal structure and food timing guidance</li>
-          <li>Monthly check ins and adjustments</li>
-          <li>Supplement recommendations</li>
-          <li>Direct messaging for questions</li>
-        </ul>
-        <a href="#book" class="price-cta">Book a Call</a>
-      </div>
-
-      <div class="price-card featured reveal d1">
-        <div class="featured-tag">Best Value</div>
-        <div class="price-duration">6 Months</div>
-        <div class="price-name">Nutrition Mastery</div>
-        <div class="price-desc">Build nutrition habits that stick for life. Not just for the duration of the program.</div>
-        <div class="price-amount"><sup>$</sup>875</div>
-        <div class="price-note">One time payment</div>
-        <ul class="price-features">
-          <li>Everything in Nutrition Foundation</li>
-          <li>Advanced body recomposition nutrition</li>
-          <li>Flexible dieting strategies</li>
-          <li>Bimonthly in depth reviews</li>
-          <li>Long term lifestyle nutrition planning</li>
-        </ul>
-        <a href="#book" class="price-cta">Book a Call</a>
-      </div>
+    <div class="price-card featured reveal d1">
+      <div class="featured-tag">Best Value</div>
+      <div class="price-duration">6 Month Commitment</div>
+      <div class="price-name">6 Month Coaching</div>
+      <div class="price-desc">The full commitment. Six months to completely change how you look, feel, and move, with support at every step, at a lower monthly rate.</div>
+      <div class="price-amount"><sup>$</sup>400 <span class="price-per">/ month</span></div>
+      <div class="price-note">6 month commitment · $2,400 total</div>
+      <ul class="price-features">
+        <li>Everything in the 3 Month Coaching</li>
+        <li>Biweekly one on one coaching calls</li>
+        <li>Advanced periodization programming</li>
+        <li>Comprehensive body recomposition strategy</li>
+        <li>Priority response time</li>
+        <li>Long term habit and lifestyle coaching</li>
+      </ul>
+      <a href="#book" class="price-cta">Book a Call</a>
     </div>
-  </div>
-
-  <!-- Custom Programs -->
-  <div class="prog-panels" id="panel-programs">
-    <div class="pricing-grid triple">
-      <div class="price-card reveal">
-        <div class="price-duration">One Time · Self Led</div>
-        <div class="price-name">Starter Program</div>
-        <div class="price-desc">A fully personalized written training program built for your current level and goals. Follow it on your own schedule.</div>
-        <div class="price-amount"><sup>$</sup>75</div>
-        <div class="price-note">One time purchase · No coaching included</div>
-        <ul class="price-features">
-          <li>Personalized to your goals and schedule</li>
-          <li>4 to 12 week structured plan</li>
-          <li>Exercise selection and progressions</li>
-          <li>PDF delivery within 48 to 72 hours</li>
-        </ul>
-        <a href="#book" class="price-cta">Get Started</a>
-      </div>
-
-      <div class="price-card featured reveal d1">
-        <div class="featured-tag">Most Complete</div>
-        <div class="price-duration">One Time · Self Led</div>
-        <div class="price-name">Full Custom Program</div>
-        <div class="price-desc">Training and nutrition in one complete, cohesive plan. Built for your body, your schedule, and your goals.</div>
-        <div class="price-amount"><sup>$</sup>150</div>
-        <div class="price-note">One time purchase · No coaching included</div>
-        <ul class="price-features">
-          <li>Full training and nutrition program</li>
-          <li>Custom macro and nutrition targets</li>
-          <li>Supplement framework</li>
-          <li>4 to 16 week structured plan</li>
-          <li>PDF delivery within 48 to 72 hours</li>
-        </ul>
-        <a href="#book" class="price-cta">Get Started</a>
-      </div>
-
-      <div class="price-card reveal d2" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-style:dashed">
-        <div style="font-size:2rem;margin-bottom:.9rem;opacity:.5">?</div>
-        <div class="price-name" style="font-size:1.25rem;margin-bottom:.5rem">Not Sure?</div>
-        <div class="price-desc" style="margin-bottom:1.75rem">
-          Book a free discovery call. We'll figure out exactly which option fits where you're at right now.
-        </div>
-        <a href="#book" class="price-cta" style="width:100%;text-align:center;">Book a Free Call</a>
-      </div>
-    </div>
-    <p class="onetime-note">
-      Custom programs are <strong>one time purchases</strong> with no recurring charges. These are self led programs without ongoing coaching.
-    </p>
   </div>
 </section>
 
@@ -2113,10 +2026,10 @@
     <div class="footer-col">
       <h4>Programs</h4>
       <ul>
-        <li><a href="#programs">Full Coaching (3 mo)</a></li>
-        <li><a href="#programs">Full Coaching (6 mo)</a></li>
-        <li><a href="#programs">Nutrition Only</a></li>
-        <li><a href="#programs">Custom Programs</a></li>
+        <li><a href="#programs">3 Month Coaching</a></li>
+        <li><a href="#programs">6 Month Coaching</a></li>
+        <li><a href="#book">Book a Free Call</a></li>
+        <li><a href="#blueprint">Free Blueprint</a></li>
       </ul>
     </div>
 
@@ -2175,16 +2088,6 @@
     });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  // Pricing tabs
-  document.getElementById('prog-tabs').addEventListener('click', e => {
-    const btn = e.target.closest('.ptab');
-    if (!btn) return;
-    document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.prog-panels').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
-  });
 
   // Blueprint form
   function handleBlueprint(e) {
