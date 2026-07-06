@@ -1038,6 +1038,131 @@
       margin: 0 auto;
     }
 
+    /* ── Featured before/after centerpiece ─────────────── */
+    .result-feature {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--navy);
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .result-feature-badge-wrap { text-align: center; }
+    .result-feature-badge {
+      display: inline-block;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: .35rem .8rem;
+      margin-bottom: 2rem;
+    }
+    .result-feature-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+    .result-ba { position: relative; overflow: hidden; }
+    .result-ba img {
+      width: 100%;
+      height: clamp(320px, 40vw, 470px);
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .result-ba figcaption {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .6rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .32rem .65rem;
+    }
+    .result-ba.before-ba figcaption {
+      background: var(--white);
+      color: var(--navy);
+    }
+    .result-ba.after-ba figcaption {
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .result-feature-arrow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+      z-index: 2;
+    }
+    .result-feature-info {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .result-feature-stat {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.25rem, 5.5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: .55rem;
+    }
+    .result-feature-sub {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      margin-bottom: 1.85rem;
+    }
+    .result-feature-quote {
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      line-height: 1.8;
+      color: rgba(255,255,255,.85);
+      font-weight: 300;
+      margin-bottom: 1.85rem;
+    }
+    .result-feature-author {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .result-feature-author span {
+      display: block;
+      color: rgba(255,255,255,.4);
+      font-weight: 400;
+      letter-spacing: .06em;
+      margin-top: .3rem;
+    }
+
+    /* Supporting testimonials below the feature */
+    .testi-support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 1.5rem auto 0;
+    }
+
     .testi-card {
       background: var(--white);
       border: 1.5px solid var(--border);
@@ -1350,6 +1475,7 @@
       .steps { grid-template-columns: 1fr; gap: 2.5rem; }
       .steps::before { display: none; }
       .testi-grid { grid-template-columns: 1fr; }
+      .testi-support { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .blueprint-form { flex-direction: column; }
@@ -1470,26 +1596,40 @@
     </p>
   </div>
 
-  <div class="testi-grid">
-    <!-- Brennan result card -->
-    <div class="testi-card result-card reveal">
-      <div class="result-media" aria-hidden="true">
-        <img src="IMG_7457.jpeg" alt="" />
-        <img src="IMG_7456.jpeg" alt="" />
-      </div>
-      <span class="testi-quote-mark">"</span>
-      <div class="result-stat">203 → 180 lbs</div>
-      <div class="result-sub">Dropped 20 pounds in under 2 months</div>
-      <p class="testi-text">
-        The program was structured, clear, and actually fit into my schedule.
-        I didn't feel like I was starting over every week. The results speak for themselves.
-      </p>
-      <div class="testi-author">
-        Brennan L.
-        <div class="testi-detail">@brennan.lynn08</div>
-      </div>
+  <!-- Featured before/after transformation — centerpiece -->
+  <div class="result-feature reveal">
+    <div class="result-feature-badge-wrap">
+      <span class="result-feature-badge">Featured Transformation</span>
     </div>
 
+    <div class="result-feature-media">
+      <figure class="result-ba before-ba">
+        <img src="IMG_7457.jpeg" alt="Brennan L. before coaching" />
+        <figcaption>Before</figcaption>
+      </figure>
+      <figure class="result-ba after-ba">
+        <img src="IMG_7456.jpeg" alt="Brennan L. after coaching" />
+        <figcaption>After</figcaption>
+      </figure>
+      <div class="result-feature-arrow" aria-hidden="true">&rarr;</div>
+    </div>
+
+    <div class="result-feature-info">
+      <div class="result-feature-stat">203 → 180 lbs</div>
+      <div class="result-feature-sub">Dropped 20 pounds in under 2 months</div>
+      <p class="result-feature-quote">
+        "The program was structured, clear, and actually fit into my schedule.
+        I didn't feel like I was starting over every week. The results speak for themselves."
+      </p>
+      <div class="result-feature-author">
+        Brennan L.
+        <span>@brennan.lynn08 · Full Coaching</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supporting testimonials -->
+  <div class="testi-support">
     <!-- Placeholder testimonial with the provided text -->
     <div class="testi-card reveal d1">
       <span class="testi-quote-mark">"</span>
