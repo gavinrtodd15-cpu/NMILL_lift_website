@@ -360,72 +360,6 @@
       z-index: 2;
     }
 
-    /* Small before/after results card in hero */
-    .hero-results {
-      position: absolute;
-      bottom: 24px;
-      right: -16px;
-      z-index: 3;
-      display: block;
-      background: var(--white);
-      padding: .6rem;
-      text-decoration: none;
-      box-shadow: 0 18px 40px rgba(11,29,58,.28);
-      transition: transform .25s ease, box-shadow .25s ease;
-      width: 190px;
-    }
-    .hero-results:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 52px rgba(11,29,58,.36);
-    }
-    .hero-results-imgs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-    }
-    .hero-results-col { position: relative; }
-    .hero-results-col img {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .hero-results-col span {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: var(--navy);
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-size: .5rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: .2rem .4rem;
-    }
-    .hero-results-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: .55rem;
-      padding: 0 .15rem;
-    }
-    .hero-results-label strong {
-      color: var(--navy);
-      font-family: 'Montserrat', sans-serif;
-      font-size: .62rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .hero-results-label em {
-      color: var(--navy);
-      font-style: normal;
-      font-size: .85rem;
-      line-height: 1;
-    }
-
     .photo-tag {
       position: absolute;
       bottom: 24px;
@@ -1504,23 +1438,6 @@
     <div class="hero-img-wrap">
       <img src="IMG_6679.jpeg" alt="Noah Miller, Personal Trainer and Nutrition Coach" />
       <div class="photo-tag">Noah Miller<br />Coaching</div>
-
-      <a class="hero-results" href="#testimonials">
-        <div class="hero-results-imgs">
-          <div class="hero-results-col">
-            <img src="IMG_7457.jpeg" alt="Client before coaching" />
-            <span>Before</span>
-          </div>
-          <div class="hero-results-col">
-            <img src="IMG_7456.jpeg" alt="Client after coaching" />
-            <span>After</span>
-          </div>
-        </div>
-        <div class="hero-results-label">
-          <strong>Real Client Results</strong>
-          <em>&rarr;</em>
-        </div>
-      </a>
     </div>
   </div>
 </section>
@@ -1542,6 +1459,71 @@
     <span class="marquee-item">Personalized Programming</span><span class="marquee-item marquee-sep">◆</span>
   </div>
 </div>
+
+<!-- ── TESTIMONIALS ────────────────────────────────────────────────── -->
+<section id="testimonials">
+  <div class="testi-header">
+    <p class="label center reveal">Client Results</p>
+    <h2 class="section-title reveal">Real People. <span class="dim">Real Results.</span></h2>
+    <p style="font-size:.95rem;color:var(--text-muted);line-height:1.82;margin-top:.75rem" class="reveal">
+      Before and after. Clients who committed to the process and did the work.
+    </p>
+  </div>
+
+  <div class="testi-grid">
+    <!-- Brennan result card -->
+    <div class="testi-card result-card reveal">
+      <div class="result-media" aria-hidden="true">
+        <img src="IMG_7457.jpeg" alt="" />
+        <img src="IMG_7456.jpeg" alt="" />
+      </div>
+      <span class="testi-quote-mark">"</span>
+      <div class="result-stat">203 → 180 lbs</div>
+      <div class="result-sub">Dropped 20 pounds in under 2 months</div>
+      <p class="testi-text">
+        The program was structured, clear, and actually fit into my schedule.
+        I didn't feel like I was starting over every week. The results speak for themselves.
+      </p>
+      <div class="testi-author">
+        Brennan L.
+        <div class="testi-detail">@brennan.lynn08</div>
+      </div>
+    </div>
+
+    <!-- Placeholder testimonial with the provided text -->
+    <div class="testi-card reveal d1">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-text">
+        I gained ten pounds of muscle within two months of following this program.
+        The workouts were structured, easy to follow, and gave me the consistency
+        I had been missing. I felt stronger, looked noticeably better, and built
+        habits that lasted beyond the program.
+      </p>
+      <div class="testi-author">
+        Client Testimonial
+        <div class="testi-detail">Full Coaching · 90 Day Program</div>
+      </div>
+    </div>
+
+    <!-- Placeholder slot -->
+    <div class="testi-card placeholder-card reveal d2">
+      <span class="testi-quote-mark">"</span>
+      <span class="placeholder-badge">Placeholder</span>
+      <p class="testi-text">
+        This card is reserved for an upcoming testimonial.
+        Replace this content with a real client quote when available.
+      </p>
+      <div class="testi-author">
+        Your Name Here
+        <div class="testi-detail">Replace with program name</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-cta-wrap reveal">
+    <a href="#book" class="btn-secondary on-light">Start Your Transformation</a>
+  </div>
+</section>
 
 <!-- ── ABOUT ─────────────────────────────────────────────────────── -->
 <section id="about">
@@ -1934,71 +1916,6 @@
         No plateaus. No guesswork. Just consistent, measurable results.
       </p>
     </div>
-  </div>
-</section>
-
-<!-- ── TESTIMONIALS ────────────────────────────────────────────────── -->
-<section id="testimonials">
-  <div class="testi-header">
-    <p class="label center reveal">Client Results</p>
-    <h2 class="section-title reveal">What People <span class="dim">Are Saying.</span></h2>
-    <p style="font-size:.95rem;color:var(--text-muted);line-height:1.82;margin-top:.75rem" class="reveal">
-      Real people who committed to the process and did the work.
-    </p>
-  </div>
-
-  <div class="testi-grid">
-    <!-- Brennan result card -->
-    <div class="testi-card result-card reveal">
-      <div class="result-media" aria-hidden="true">
-        <img src="IMG_7457.jpeg" alt="" />
-        <img src="IMG_7456.jpeg" alt="" />
-      </div>
-      <span class="testi-quote-mark">"</span>
-      <div class="result-stat">203 → 180 lbs</div>
-      <div class="result-sub">Dropped 20 pounds in under 2 months</div>
-      <p class="testi-text">
-        The program was structured, clear, and actually fit into my schedule.
-        I didn't feel like I was starting over every week. The results speak for themselves.
-      </p>
-      <div class="testi-author">
-        Brennan L.
-        <div class="testi-detail">@brennan.lynn08</div>
-      </div>
-    </div>
-
-    <!-- Placeholder testimonial with the provided text -->
-    <div class="testi-card reveal d1">
-      <span class="testi-quote-mark">"</span>
-      <p class="testi-text">
-        I gained ten pounds of muscle within two months of following this program.
-        The workouts were structured, easy to follow, and gave me the consistency
-        I had been missing. I felt stronger, looked noticeably better, and built
-        habits that lasted beyond the program.
-      </p>
-      <div class="testi-author">
-        Client Testimonial
-        <div class="testi-detail">Full Coaching · 90 Day Program</div>
-      </div>
-    </div>
-
-    <!-- Placeholder slot -->
-    <div class="testi-card placeholder-card reveal d2">
-      <span class="testi-quote-mark">"</span>
-      <span class="placeholder-badge">Placeholder</span>
-      <p class="testi-text">
-        This card is reserved for an upcoming testimonial.
-        Replace this content with a real client quote when available.
-      </p>
-      <div class="testi-author">
-        Your Name Here
-        <div class="testi-detail">Replace with program name</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="testi-cta-wrap reveal">
-    <a href="#book" class="btn-secondary on-light">Start Your Transformation</a>
   </div>
 </section>
 
